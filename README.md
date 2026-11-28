@@ -147,5 +147,6 @@ Thông qua đề tài, sinh viên thực hành được các thao tác CRUD, tì
 ## 10. THÔNG TIN SINH VIÊN
 
 - Họ và tên: Lê Thanh Dinh
+- MSSV:2124110222
 - Đề tài: Hệ thống quản lý siêu thị mini (MiniSupermarket)
 - Công nghệ: ASP.NET Core Web API và Windows Forms
