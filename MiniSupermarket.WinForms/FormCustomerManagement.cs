@@ -4,6 +4,7 @@ using System.Collections.Generic;
 using System.Drawing;
 using System.Net.Http;
 using System.Net.Http.Json;
+using System.Net.Http.Headers;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 
@@ -15,11 +16,22 @@ namespace MiniSupermarket.WinForms
         // 1. KẾT NỐI WEB API
         // ==========================================
 
-        // Thay port 7123 nếu API của bạn sử dụng port khác.
-        private static readonly HttpClient _client = new HttpClient
+        // Tạo HttpClient kèm JWT Token của người dùng đang đăng nhập.
+        private HttpClient GetAuthenticatedClient()
         {
-            BaseAddress = new Uri("https://localhost:7256/api/")
-        };
+            var client = new HttpClient
+            {
+                BaseAddress = new Uri("https://localhost:7256/api/")
+            };
+
+            if (!string.IsNullOrWhiteSpace(SessionManager.JwtToken))
+            {
+                client.DefaultRequestHeaders.Authorization =
+                    new AuthenticationHeaderValue("Bearer", SessionManager.JwtToken);
+            }
+
+            return client;
+        }
 
         // ==========================================
         // 2. KHAI BÁO CÁC ĐIỀU KHIỂN
@@ -316,6 +328,16 @@ namespace MiniSupermarket.WinForms
         private async void FormCustomerManagement_Load(
             object sender, EventArgs e)
         {
+            // Chỉ Admin mới được phép thao tác nút Xóa khách hàng.
+            if (SessionManager.CurrentRole != "Admin")
+            {
+                btnDelete.Enabled = false;
+                btnDelete.Text = "Xóa (Chỉ Admin)";
+            }
+
+            // Hiển thị vai trò đang đăng nhập trên tiêu đề Form.
+            this.Text = $"Quản lý Khách hàng - Quyền hiện tại: {SessionManager.CurrentRole}";
+
             await LoadCustomersAsync();
         }
 
@@ -327,8 +349,10 @@ namespace MiniSupermarket.WinForms
         {
             try
             {
+                using var client = GetAuthenticatedClient();
+
                 var customers =
-                    await _client.GetFromJsonAsync<List<CustomerDto>>(
+                    await client.GetFromJsonAsync<List<CustomerDto>>(
                         "customers");
 
                 dgvCustomers.DataSource =
@@ -402,8 +426,10 @@ namespace MiniSupermarket.WinForms
                     MembershipRank = cboMembershipRank.Text
                 };
 
+                using var client = GetAuthenticatedClient();
+
                 HttpResponseMessage response =
-                    await _client.PostAsJsonAsync(
+                    await client.PostAsJsonAsync(
                         "customers", newCustomer);
 
                 if (response.IsSuccessStatusCode)
@@ -465,8 +491,10 @@ namespace MiniSupermarket.WinForms
                     MembershipRank = cboMembershipRank.Text
                 };
 
+                using var client = GetAuthenticatedClient();
+
                 HttpResponseMessage response =
-                    await _client.PutAsJsonAsync(
+                    await client.PutAsJsonAsync(
                         $"customers/{id}", updateCustomer);
 
                 if (response.IsSuccessStatusCode)
@@ -521,8 +549,10 @@ namespace MiniSupermarket.WinForms
 
             try
             {
+                using var client = GetAuthenticatedClient();
+
                 HttpResponseMessage response =
-                    await _client.DeleteAsync(
+                    await client.DeleteAsync(
                         $"customers/{id}");
 
                 if (response.IsSuccessStatusCode)
@@ -568,8 +598,10 @@ namespace MiniSupermarket.WinForms
                 string encodedKeyword =
                     Uri.EscapeDataString(keyword);
 
+                using var client = GetAuthenticatedClient();
+
                 var result =
-                    await _client.GetFromJsonAsync<List<CustomerDto>>(
+                    await client.GetFromJsonAsync<List<CustomerDto>>(
                         $"customers/search?keyword={encodedKeyword}");
 
                 dgvCustomers.DataSource =

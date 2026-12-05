@@ -1,4 +1,7 @@
 ﻿
+using System;
+using System.Windows.Forms;
+
 namespace MiniSupermarket.WinForms
 {
     internal static class Program
@@ -8,7 +11,7 @@ namespace MiniSupermarket.WinForms
         {
             ApplicationConfiguration.Initialize();
 
-            Application.Run(new FormCustomerManagement());
+            Application.Run(new FormLogin());
         }
     }
 }
