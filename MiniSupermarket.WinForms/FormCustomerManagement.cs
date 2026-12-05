@@ -53,6 +53,11 @@ namespace MiniSupermarket.WinForms
         private Button btnUpdate;
         private Button btnDelete;
         private Button btnSearch;
+        private Button btnOpenCategories;
+        private Button btnLogout;
+
+        [System.ComponentModel.DesignerSerializationVisibility(System.ComponentModel.DesignerSerializationVisibility.Hidden)]
+        internal bool IsLogoutRequested { get; private set; }
 
         // ==========================================
         // 3. KHỞI TẠO FORM
@@ -191,6 +196,18 @@ namespace MiniSupermarket.WinForms
 
             btnLoad.Click += btnLoad_Click;
 
+            btnOpenCategories = CreateButton(
+                "Quản lý Danh mục", "btnOpenCategories",
+                560, 275, Color.Teal);
+            btnOpenCategories.Size = new Size(180, 38);
+            btnOpenCategories.Click += btnOpenCategories_Click;
+
+            btnLogout = CreateButton(
+                "Đăng xuất", "btnLogout",
+                915, 275, Color.DimGray);
+            btnLogout.Size = new Size(120, 38);
+            btnLogout.Click += btnLogout_Click;
+
             // ======================================
             // KHU VỰC TÌM KIẾM
             // ======================================
@@ -268,6 +285,8 @@ namespace MiniSupermarket.WinForms
             this.Controls.Add(btnDelete);
             this.Controls.Add(btnLoad);
             this.Controls.Add(btnSearch);
+            this.Controls.Add(btnOpenCategories);
+            this.Controls.Add(btnLogout);
 
             this.Controls.Add(dgvCustomers);
 
@@ -632,6 +651,34 @@ namespace MiniSupermarket.WinForms
         {
             await LoadCustomersAsync();
             ClearInputs();
+        }
+
+        private void btnOpenCategories_Click(
+            object? sender, EventArgs e)
+        {
+            using var categoryForm = new FormCategoryManagement(openedFromCustomers: true);
+            this.Hide();
+            categoryForm.ShowDialog();
+
+            if (categoryForm.IsLogoutRequested)
+            {
+                IsLogoutRequested = true;
+                this.Close();
+                return;
+            }
+
+            if (!this.IsDisposed)
+            {
+                this.Show();
+            }
+        }
+
+        private void btnLogout_Click(
+            object? sender, EventArgs e)
+        {
+            SessionManager.ClearSession();
+            IsLogoutRequested = true;
+            this.Close();
         }
 
         // ==========================================
