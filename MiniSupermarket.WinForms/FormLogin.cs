@@ -270,7 +270,18 @@ namespace MiniSupermarket.WinForms
 
                 mainForm.FormClosed += (s, args) =>
                 {
-                    this.Close();
+                    if (mainForm.IsLogoutRequested)
+                    {
+                        txtPassword.Clear();
+                        lblStatus.ForeColor = Color.Gray;
+                        lblStatus.Text = "Đã đăng xuất. Vui lòng đăng nhập lại.";
+                        this.Show();
+                        txtUsername.Focus();
+                    }
+                    else
+                    {
+                        this.Close();
+                    }
                 };
 
                 mainForm.Show();

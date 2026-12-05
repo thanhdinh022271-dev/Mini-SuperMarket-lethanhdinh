@@ -28,13 +28,20 @@ namespace MiniSupermarket.WinForms
         private Button btnUpdate;
         private Button btnDelete;
         private Button btnSearch;
+        private Button btnOpenCustomers;
+        private Button btnLogout;
+
+        [System.ComponentModel.DesignerSerializationVisibility(System.ComponentModel.DesignerSerializationVisibility.Hidden)]
+        internal bool IsLogoutRequested { get; private set; }
+        private readonly bool _openedFromCustomers;
 
         // ==================================================
         // 2. CONSTRUCTOR
         // ==================================================
 
-        public FormCategoryManagement()
+        public FormCategoryManagement(bool openedFromCustomers = false)
         {
+            _openedFromCustomers = openedFromCustomers;
             InitializeComponent();
 
             this.Load += FormCategoryManagement_Load;
@@ -148,6 +155,18 @@ namespace MiniSupermarket.WinForms
 
             btnLoad.Click += btnLoad_Click;
 
+            // Nút chuyển sang Quản lý Khách hàng
+            btnOpenCustomers = CreateButton(
+                "Quản lý Khách hàng", "btnOpenCustomers", 565, 200, Color.Teal);
+            btnOpenCustomers.Size = new Size(185, 36);
+            btnOpenCustomers.Click += btnOpenCustomers_Click;
+
+            // Nút đăng xuất
+            btnLogout = CreateButton(
+                "Đăng xuất", "btnLogout", 820, 200, Color.DimGray);
+            btnLogout.Size = new Size(120, 36);
+            btnLogout.Click += btnLogout_Click;
+
             // Khu vực tìm kiếm
             AddLabel("Tìm kiếm:", 40, 270);
 
@@ -208,6 +227,8 @@ namespace MiniSupermarket.WinForms
             this.Controls.Add(btnDelete);
             this.Controls.Add(btnLoad);
             this.Controls.Add(btnSearch);
+            this.Controls.Add(btnOpenCustomers);
+            this.Controls.Add(btnLogout);
 
             this.Controls.Add(dgvCategories);
 
@@ -268,6 +289,11 @@ namespace MiniSupermarket.WinForms
         private async void FormCategoryManagement_Load(
             object sender, EventArgs e)
         {
+            if (!string.IsNullOrWhiteSpace(SessionManager.CurrentRole))
+            {
+                this.Text = $"QUẢN LÝ DANH MỤC SẢN PHẨM - Quyền hiện tại: {SessionManager.CurrentRole}";
+            }
+
             await LoadDataAsync();
         }
 
@@ -575,6 +601,40 @@ namespace MiniSupermarket.WinForms
         {
             await LoadDataAsync();
             ClearInputs();
+        }
+
+        private void btnOpenCustomers_Click(
+            object? sender, EventArgs e)
+        {
+            if (_openedFromCustomers)
+            {
+                this.Close();
+                return;
+            }
+
+            using var customerForm = new FormCustomerManagement();
+            this.Hide();
+            customerForm.ShowDialog();
+
+            if (customerForm.IsLogoutRequested)
+            {
+                IsLogoutRequested = true;
+                this.Close();
+                return;
+            }
+
+            if (!this.IsDisposed)
+            {
+                this.Show();
+            }
+        }
+
+        private void btnLogout_Click(
+            object? sender, EventArgs e)
+        {
+            SessionManager.ClearSession();
+            IsLogoutRequested = true;
+            this.Close();
         }
 
         // ==================================================
