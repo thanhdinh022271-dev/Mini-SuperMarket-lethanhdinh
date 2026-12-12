@@ -156,3 +156,27 @@ Hệ thống hoạt động theo kiến trúc 3 tầng **WinForms Client $\leftr
    "ConnectionStrings": {
      "DefaultConnection": "Server=localhost;Database=LeThanhDinh_TapHoaPhoThiDb;Trusted_Connection=True;TrustServerCertificate=True;"
    }
+   ## 10. TÀI KHOẢN KIỂM THỬ
+| Username | Password | Role |
+| :--- | :--- | :--- |
+| `admin` | `123456` | `Admin` |
+| `cashier` | `123456` | `Cashier` |
+
+Lưu ý: Đây là tài khoản mẫu phục vụ kiểm thử trong môi trường học tập, không sử dụng cho môi trường thực tế.
+
+## 11. LƯU Ý VỀ DỮ LIỆU
+Trong phiên bản Buổi 3 hiện tại, hệ thống đã chuyển từ lưu tạm bằng In-Memory List sang lưu trữ trực tiếp trên cơ sở dữ liệu **SQL Server (`LeThanhDinh_TapHoaPhoThiDb`)** thông qua **Entity Framework Core**:
+- Dữ liệu danh mục và khách hàng được lưu trữ lâu dài trong SQL Server, không bị mất khi tắt hoặc khởi động lại Backend API.
+- Khi chạy lệnh `Update-Database`, hệ thống tự động tạo các bảng cần thiết và nạp sẵn dữ liệu mẫu ban đầu (Data Seeding).
+- JWT Token chỉ dùng để xác thực và phân quyền người dùng, không phải là nơi lưu trữ dữ liệu nghiệp vụ.
+
+## 12. KẾT LUẬN
+Dự án MiniSupermarket giúp vận dụng kiến thức lập trình C#, xây dựng ASP.NET Core Web API, thiết kế giao diện Windows Forms và kết nối Client - Server thông qua `HttpClient`.
+
+Thông qua đề tài, sinh viên thực hành được các thao tác CRUD, tìm kiếm dữ liệu, kiểm thử API bằng Swagger UI, trao đổi dữ liệu JSON giữa Backend và Frontend, triển khai cơ chế xác thực JWT và phân quyền theo vai trò, đồng thời tích hợp cơ sở dữ liệu SQL Server với Entity Framework Core Code-First.
+
+## 13. THÔNG TIN SINH VIÊN
+- Họ và tên: Lê Thanh Dinh
+- MSSV: 2124110222
+- Đề tài: Hệ thống quản lý siêu thị mini (MiniSupermarket)
+- Công nghệ: ASP.NET Core Web API, Entity Framework Core, SQL Server và Windows Forms
