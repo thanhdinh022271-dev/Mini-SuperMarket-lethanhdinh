@@ -1,6 +1,7 @@
 ﻿
 using System;
 using System.Collections.Generic;
+using System.ComponentModel;
 using System.Drawing;
 using System.Net.Http;
 using System.Net.Http.Json;
@@ -127,34 +128,36 @@ namespace MiniSupermarket.WinForms
             };
 
             // Địa chỉ
-            AddLabel("Địa chỉ:", 550, 90);
+            AddLabel("Địa chỉ:", 530, 90);
 
             txtAddress = new TextBox
             {
                 Name = "txtAddress",
-                Location = new Point(670, 87),
-                Size = new Size(350, 65)
+                Location = new Point(690, 87),
+                Size = new Size(345, 60),
+                Multiline = true,
+                ScrollBars = ScrollBars.Vertical
             };
 
             // Điểm tích lũy
-            AddLabel("Điểm tích lũy:", 550, 165);
+            AddLabel("Điểm tích lũy:", 530, 165);
 
             txtRewardPoints = new TextBox
             {
                 Name = "txtRewardPoints",
-                Location = new Point(670, 162),
-                Size = new Size(150, 30),
+                Location = new Point(690, 162),
+                Size = new Size(180, 30),
                 Text = "0"
             };
 
             // Hạng thành viên
-            AddLabel("Hạng thành viên:", 550, 215);
+            AddLabel("Hạng thành viên:", 530, 215);
 
             cboMembershipRank = new ComboBox
             {
                 Name = "cboMembershipRank",
-                Location = new Point(670, 212),
-                Size = new Size(200, 30),
+                Location = new Point(690, 212),
+                Size = new Size(220, 30),
                 DropDownStyle = ComboBoxStyle.DropDownList
             };
 
@@ -187,18 +190,19 @@ namespace MiniSupermarket.WinForms
             btnDelete = CreateButton(
                 "Xóa", "btnDelete",
                 295, 275, Color.IndianRed);
+            btnDelete.Size = new Size(140, 38);
 
             btnDelete.Click += btnDelete_Click;
 
             btnLoad = CreateButton(
                 "Tải dữ liệu", "btnLoad",
-                425, 275, Color.SlateGray);
+                450, 275, Color.SlateGray);
 
             btnLoad.Click += btnLoad_Click;
 
             btnOpenCategories = CreateButton(
                 "Quản lý Danh mục", "btnOpenCategories",
-                560, 275, Color.Teal);
+                580, 275, Color.Teal);
             btnOpenCategories.Size = new Size(180, 38);
             btnOpenCategories.Click += btnOpenCategories_Click;
 
@@ -745,18 +749,24 @@ namespace MiniSupermarket.WinForms
 
     public class CustomerDto
     {
+        [DisplayName("Mã khách hàng")]
         public int CustomerId { get; set; }
 
+        [DisplayName("Tên khách hàng")]
         public string CustomerName { get; set; }
             = string.Empty;
 
+        [DisplayName("Số điện thoại")]
         public string PhoneNumber { get; set; }
             = string.Empty;
 
+        [DisplayName("Địa chỉ")]
         public string? Address { get; set; }
 
+        [DisplayName("Điểm tích lũy")]
         public int RewardPoints { get; set; }
 
+        [DisplayName("Hạng thành viên")]
         public string MembershipRank { get; set; }
             = "Chuẩn";
     }

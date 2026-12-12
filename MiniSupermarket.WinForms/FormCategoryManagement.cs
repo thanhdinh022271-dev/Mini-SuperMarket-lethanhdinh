@@ -1,6 +1,7 @@
 ﻿
 using System;
 using System.Collections.Generic;
+using System.ComponentModel;
 using System.Drawing;
 using System.Net.Http;
 using System.Net.Http.Headers;
@@ -656,10 +657,13 @@ namespace MiniSupermarket.WinForms
 
     public class CategoryDto
     {
+        [DisplayName("Mã danh mục")]
         public int CategoryId { get; set; }
 
+        [DisplayName("Tên danh mục")]
         public string CategoryName { get; set; } = string.Empty;
 
+        [DisplayName("Mô tả")]
         public string? Description { get; set; }
     }
 }
