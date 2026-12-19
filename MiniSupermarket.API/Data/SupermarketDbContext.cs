@@ -78,21 +78,21 @@ namespace MiniSupermarket.API.Data
 
             // 4. BẢNG CUSTOMERS (15 Khách hàng thân thiết)
             modelBuilder.Entity<Customer>().HasData(
-                new Customer { CustomerId = 1, CustomerName = "Nguyễn Văn An", PhoneNumber = "0901122334", Address = "12 Nguyễn Huệ, Quận 1, TP.HCM", RewardPoints = 180, MembershipRank = "Vàng" },
-                new Customer { CustomerId = 2, CustomerName = "Trần Thị Bích Ngọc", PhoneNumber = "0918877665", Address = "45 Lê Lợi, Quận 1, TP.HCM", RewardPoints = 75, MembershipRank = "Bạc" },
-                new Customer { CustomerId = 3, CustomerName = "Lê Văn Cường", PhoneNumber = "0983344556", Address = "78 Hai Bà Trưng, Quận 3, TP.HCM", RewardPoints = 15, MembershipRank = "Chuẩn" },
-                new Customer { CustomerId = 4, CustomerName = "Phạm Hồng Nhung", PhoneNumber = "0988456789", Address = "102 Điện Biên Phủ, Bình Thạnh, TP.HCM", RewardPoints = 540, MembershipRank = "Bạch Kim" },
-                new Customer { CustomerId = 5, CustomerName = "Võ Thành Nam", PhoneNumber = "0909567890", Address = "33 Phan Xích Long, Phú Nhuận, TP.HCM", RewardPoints = 90, MembershipRank = "Bạc" },
-                new Customer { CustomerId = 6, CustomerName = "Đặng Minh Khoa", PhoneNumber = "0937112244", Address = "215 Võ Văn Ngân, Thủ Đức, TP.HCM", RewardPoints = 220, MembershipRank = "Vàng" },
-                new Customer { CustomerId = 7, CustomerName = "Bùi Thị Thanh Thảo", PhoneNumber = "0974223355", Address = "89 Quang Trung, Gò Vấp, TP.HCM", RewardPoints = 30, MembershipRank = "Chuẩn" },
-                new Customer { CustomerId = 8, CustomerName = "Huỳnh Quốc Việt", PhoneNumber = "0912334466", Address = "14 Nguyễn Thị Minh Khai, Quận 1, TP.HCM", RewardPoints = 610, MembershipRank = "Bạch Kim" },
-                new Customer { CustomerId = 9, CustomerName = "Ngô Thị Kim Yến", PhoneNumber = "0903445577", Address = "56 Cách Mạng Tháng 8, Quận 10, TP.HCM", RewardPoints = 65, MembershipRank = "Bạc" },
-                new Customer { CustomerId = 10, CustomerName = "Đỗ Hoàng Long", PhoneNumber = "0945556688", Address = "190 Hoàng Văn Thụ, Tân Bình, TP.HCM", RewardPoints = 25, MembershipRank = "Chuẩn" },
-                new Customer { CustomerId = 11, CustomerName = "Lý Minh Thư", PhoneNumber = "0966778899", Address = "77 Trần Hưng Đạo, Quận 5, TP.HCM", RewardPoints = 310, MembershipRank = "Vàng" },
-                new Customer { CustomerId = 12, CustomerName = "Trịnh Gia Hân", PhoneNumber = "0908119922", Address = "240 Lê Văn Sỹ, Quận 3, TP.HCM", RewardPoints = 40, MembershipRank = "Chuẩn" },
-                new Customer { CustomerId = 13, CustomerName = "Phan Tuấn Kiệt", PhoneNumber = "0919228833", Address = "15 Nguyễn Hữu Cảnh, Bình Thạnh, TP.HCM", RewardPoints = 120, MembershipRank = "Bạc" },
-                new Customer { CustomerId = 14, CustomerName = "Dương Thị Mỹ Linh", PhoneNumber = "0987337744", Address = "62 Đỗ Xuân Hợp, Thủ Đức, TP.HCM", RewardPoints = 480, MembershipRank = "Bạch Kim" },
-                new Customer { CustomerId = 15, CustomerName = "Hoàng Đức Anh", PhoneNumber = "0932446655", Address = "310 Trường Chinh, Tân Phú, TP.HCM", RewardPoints = 10, MembershipRank = "Chuẩn" }
+                new Customer { CustomerId = 1, CustomerName = "Nguyễn Văn An", PhoneNumber = "0901122334", Address = "12 Nguyễn Huệ, Phường Sài Gòn, TP.HCM", RewardPoints = 180, MembershipRank = "Vàng" },
+                new Customer { CustomerId = 2, CustomerName = "Trần Thị Bích Ngọc", PhoneNumber = "0918877665", Address = "45 Lê Lợi, Phường Sài Gòn, TP.HCM", RewardPoints = 75, MembershipRank = "Bạc" },
+                new Customer { CustomerId = 3, CustomerName = "Lê Văn Cường", PhoneNumber = "0983344556", Address = "78 Hai Bà Trưng, Phường Xuân Hòa, TP.HCM", RewardPoints = 15, MembershipRank = "Chuẩn" },
+                new Customer { CustomerId = 4, CustomerName = "Phạm Hồng Nhung", PhoneNumber = "0988456789", Address = "102 Điện Biên Phủ, Phường Gia Định, TP.HCM", RewardPoints = 540, MembershipRank = "Bạch Kim" },
+                new Customer { CustomerId = 5, CustomerName = "Võ Thành Nam", PhoneNumber = "0909567890", Address = "33 Phan Xích Long, Phường Cầu Kiệu, TP.HCM", RewardPoints = 90, MembershipRank = "Bạc" },
+                new Customer { CustomerId = 6, CustomerName = "Đặng Minh Khoa", PhoneNumber = "0937112244", Address = "215 Võ Văn Ngân, Phường Thủ Đức, TP.HCM", RewardPoints = 220, MembershipRank = "Vàng" },
+                new Customer { CustomerId = 7, CustomerName = "Bùi Thị Thanh Thảo", PhoneNumber = "0974223355", Address = "89 Quang Trung, Phường Gò Vấp, TP.HCM", RewardPoints = 30, MembershipRank = "Chuẩn" },
+                new Customer { CustomerId = 8, CustomerName = "Huỳnh Quốc Việt", PhoneNumber = "0912334466", Address = "14 Nguyễn Thị Minh Khai, Phường Sài Gòn, TP.HCM", RewardPoints = 610, MembershipRank = "Bạch Kim" },
+                new Customer { CustomerId = 9, CustomerName = "Ngô Thị Kim Yến", PhoneNumber = "0903445577", Address = "56 Cách Mạng Tháng 8, Phường Hòa Hưng, TP.HCM", RewardPoints = 65, MembershipRank = "Bạc" },
+                new Customer { CustomerId = 10, CustomerName = "Đỗ Hoàng Long", PhoneNumber = "0945556688", Address = "190 Hoàng Văn Thụ, Phường Tân Sơn Nhất, TP.HCM", RewardPoints = 25, MembershipRank = "Chuẩn" },
+                new Customer { CustomerId = 11, CustomerName = "Lý Minh Thư", PhoneNumber = "0966778899", Address = "77 Trần Hưng Đạo, Phường An Đông, TP.HCM", RewardPoints = 310, MembershipRank = "Vàng" },
+                new Customer { CustomerId = 12, CustomerName = "Trịnh Gia Hân", PhoneNumber = "0908119922", Address = "240 Lê Văn Sỹ, Phường Nhiêu Lộc, TP.HCM", RewardPoints = 40, MembershipRank = "Chuẩn" },
+                new Customer { CustomerId = 13, CustomerName = "Phan Tuấn Kiệt", PhoneNumber = "0919228833", Address = "15 Nguyễn Hữu Cảnh, Phường Thạnh Mỹ Tây, TP.HCM", RewardPoints = 120, MembershipRank = "Bạc" },
+                new Customer { CustomerId = 14, CustomerName = "Dương Thị Mỹ Linh", PhoneNumber = "0987337744", Address = "62 Đỗ Xuân Hợp, Phường Phước Long, TP.HCM", RewardPoints = 480, MembershipRank = "Bạch Kim" },
+                new Customer { CustomerId = 15, CustomerName = "Hoàng Đức Anh", PhoneNumber = "0932446655", Address = "310 Trường Chinh, Phường Tây Thạnh, TP.HCM", RewardPoints = 10, MembershipRank = "Chuẩn" }
             );
 
             // 5. BẢNG ORDERS (15 Hóa đơn bán hàng)
