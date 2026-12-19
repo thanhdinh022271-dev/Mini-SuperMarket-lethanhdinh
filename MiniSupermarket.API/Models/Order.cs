@@ -18,7 +18,7 @@ namespace MiniSupermarket.API.Models
         [Required, StringLength(50)]
         public string CashierUsername { get; set; } = string.Empty;
 
-        public int CustomerId { get; set; }
+        public int? CustomerId { get; set; }
 
         public int TotalItems { get; set; }
 

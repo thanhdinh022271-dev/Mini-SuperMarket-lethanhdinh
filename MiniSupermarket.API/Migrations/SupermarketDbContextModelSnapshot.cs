@@ -324,7 +324,7 @@ namespace MiniSupermarket.API.Migrations
                     b.Property<DateTime>("CreatedDate")
                         .HasColumnType("datetime2");
 
-                    b.Property<int>("CustomerId")
+                    b.Property<int?>("CustomerId")
                         .HasColumnType("int");
 
                     b.Property<decimal>("FinalAmount")
@@ -935,12 +935,12 @@ namespace MiniSupermarket.API.Migrations
                             IsActive = true,
                             PasswordHash = "123456",
                             Role = "Admin",
-                            Username = "admin"
+                            Username = "admin01"
                         },
                         new
                         {
                             UserId = 2,
-                            FullName = "Nguyễn Hoàng Minh",
+                            FullName = "Trần Giám Đốc",
                             IsActive = true,
                             PasswordHash = "123456",
                             Role = "Admin",
@@ -949,7 +949,7 @@ namespace MiniSupermarket.API.Migrations
                         new
                         {
                             UserId = 3,
-                            FullName = "Trần Thị Thu Hà",
+                            FullName = "Lê Thu Ngân",
                             IsActive = true,
                             PasswordHash = "123456",
                             Role = "Cashier",
@@ -958,7 +958,7 @@ namespace MiniSupermarket.API.Migrations
                         new
                         {
                             UserId = 4,
-                            FullName = "Phạm Ngọc Ánh",
+                            FullName = "Phạm Bán Hàng",
                             IsActive = true,
                             PasswordHash = "123456",
                             Role = "Cashier",
@@ -967,7 +967,7 @@ namespace MiniSupermarket.API.Migrations
                         new
                         {
                             UserId = 5,
-                            FullName = "Võ Minh Tuấn",
+                            FullName = "Hoàng Thu Ngân",
                             IsActive = true,
                             PasswordHash = "123456",
                             Role = "Cashier",
@@ -976,7 +976,7 @@ namespace MiniSupermarket.API.Migrations
                         new
                         {
                             UserId = 6,
-                            FullName = "Đặng Thùy Linh",
+                            FullName = "Vũ Thị Quầy",
                             IsActive = true,
                             PasswordHash = "123456",
                             Role = "Cashier",
@@ -985,7 +985,7 @@ namespace MiniSupermarket.API.Migrations
                         new
                         {
                             UserId = 7,
-                            FullName = "Bùi Quốc Bảo",
+                            FullName = "Đỗ Bán Lẻ",
                             IsActive = true,
                             PasswordHash = "123456",
                             Role = "Cashier",
@@ -994,7 +994,52 @@ namespace MiniSupermarket.API.Migrations
                         new
                         {
                             UserId = 8,
-                            FullName = "Huỳnh Thanh Trúc",
+                            FullName = "Ngô Quản Kho",
+                            IsActive = true,
+                            PasswordHash = "123456",
+                            Role = "Warehouse",
+                            Username = "ware01"
+                        },
+                        new
+                        {
+                            UserId = 9,
+                            FullName = "Bùi Kiểm Kê",
+                            IsActive = true,
+                            PasswordHash = "123456",
+                            Role = "Warehouse",
+                            Username = "ware02"
+                        },
+                        new
+                        {
+                            UserId = 10,
+                            FullName = "Dương Thủ Kho",
+                            IsActive = true,
+                            PasswordHash = "123456",
+                            Role = "Warehouse",
+                            Username = "ware03"
+                        },
+                        new
+                        {
+                            UserId = 11,
+                            FullName = "Lý Nhập Hàng",
+                            IsActive = true,
+                            PasswordHash = "123456",
+                            Role = "Warehouse",
+                            Username = "ware04"
+                        },
+                        new
+                        {
+                            UserId = 12,
+                            FullName = "Đặng Hỗ Trợ",
+                            IsActive = true,
+                            PasswordHash = "123456",
+                            Role = "Admin",
+                            Username = "admin_backup"
+                        },
+                        new
+                        {
+                            UserId = 13,
+                            FullName = "Hồ Ca Chiều",
                             IsActive = true,
                             PasswordHash = "123456",
                             Role = "Cashier",
@@ -1002,66 +1047,21 @@ namespace MiniSupermarket.API.Migrations
                         },
                         new
                         {
-                            UserId = 9,
-                            FullName = "Ngô Gia Huy",
-                            IsActive = false,
-                            PasswordHash = "123456",
-                            Role = "Cashier",
-                            Username = "cashier07"
-                        },
-                        new
-                        {
-                            UserId = 10,
-                            FullName = "Đỗ Văn Hùng",
-                            IsActive = true,
-                            PasswordHash = "123456",
-                            Role = "Warehouse",
-                            Username = "warehouse01"
-                        },
-                        new
-                        {
-                            UserId = 11,
-                            FullName = "Lý Thị Mai Phương",
-                            IsActive = true,
-                            PasswordHash = "123456",
-                            Role = "Warehouse",
-                            Username = "warehouse02"
-                        },
-                        new
-                        {
-                            UserId = 12,
-                            FullName = "Trịnh Công Sơn",
-                            IsActive = true,
-                            PasswordHash = "123456",
-                            Role = "Warehouse",
-                            Username = "warehouse03"
-                        },
-                        new
-                        {
-                            UserId = 13,
-                            FullName = "Phan Hữu Phước",
-                            IsActive = true,
-                            PasswordHash = "123456",
-                            Role = "Warehouse",
-                            Username = "warehouse04"
-                        },
-                        new
-                        {
                             UserId = 14,
-                            FullName = "Dương Ngọc Diệp",
-                            IsActive = false,
+                            FullName = "Trương Vận Chuyển",
+                            IsActive = true,
                             PasswordHash = "123456",
                             Role = "Warehouse",
-                            Username = "warehouse05"
+                            Username = "ware05"
                         },
                         new
                         {
                             UserId = 15,
-                            FullName = "Hoàng Anh Tuấn",
+                            FullName = "Mai Giám Sát",
                             IsActive = true,
                             PasswordHash = "123456",
                             Role = "Admin",
-                            Username = "supervisor01"
+                            Username = "supervisor"
                         });
                 });
 
@@ -1069,9 +1069,7 @@ namespace MiniSupermarket.API.Migrations
                 {
                     b.HasOne("MiniSupermarket.API.Models.Customer", "Customer")
                         .WithMany()
-                        .HasForeignKey("CustomerId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
+                        .HasForeignKey("CustomerId");
 
                     b.Navigation("Customer");
                 });

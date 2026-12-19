@@ -166,6 +166,15 @@ namespace MiniSupermarket.API.Controllers
                 });
             }
 
+            bool hasOrders = await _context.Orders.AnyAsync(o => o.CustomerId == id);
+            if (hasOrders)
+            {
+                return Conflict(new
+                {
+                    message = "Không thể xóa khách hàng đã có lịch sử hóa đơn!"
+                });
+            }
+
             _context.Customers.Remove(customer);
             await _context.SaveChangesAsync();
 

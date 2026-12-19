@@ -1,5 +1,4 @@
-﻿
-using System;
+﻿using System;
 using System.Drawing;
 using System.Net.Http;
 using System.Net.Http.Json;
@@ -13,10 +12,11 @@ namespace MiniSupermarket.WinForms
     {
         private readonly HttpClient _client = new HttpClient();
 
-        private TextBox txtUsername;
-        private TextBox txtPassword;
-        private Button btnLogin;
-        private Label lblStatus;
+        private TextBox txtUsername = null!;
+        private TextBox txtPassword = null!;
+        private CheckBox chkShowPassword = null!;
+        private Button btnLogin = null!;
+        private Label lblStatus = null!;
 
         private const string ApiUrl =
             "https://localhost:7256/api/Auth/login";
@@ -28,96 +28,229 @@ namespace MiniSupermarket.WinForms
         }
 
         // ==========================================
-        // 1. THIẾT KẾ GIAO DIỆN ĐĂNG NHẬP
+        // 1. THIẾT KẾ GIAO DIỆN ĐĂNG NHẬP HIỆN ĐẠI
         // ==========================================
 
         private void BuildLoginInterface()
         {
-            this.Text = "ĐĂNG NHẬP HỆ THỐNG";
-            this.Size = new Size(520, 430);
-            this.MinimumSize = new Size(520, 430);
+            this.SuspendLayout();
+
+            this.Text = "Tạp hóa Phố Thị - Đăng nhập hệ thống";
+            this.ClientSize = new Size(960, 560);
+            this.MinimumSize = new Size(976, 599);
             this.StartPosition = FormStartPosition.CenterScreen;
             this.FormBorderStyle = FormBorderStyle.FixedSingle;
             this.MaximizeBox = false;
-            this.BackColor = Color.WhiteSmoke;
-            this.Font = new Font("Segoe UI", 10);
+            this.BackColor = Color.White;
+            this.Font = new Font("Segoe UI", 10F);
+
+            // ==================== PANEL TRÁI: THƯƠNG HIỆU ====================
+            Panel panelBrand = new Panel
+            {
+                Dock = DockStyle.Left,
+                Width = 380,
+                BackColor = Color.FromArgb(24, 30, 48),
+                Padding = new Padding(28, 36, 20, 24)
+            };
+
+            Label lblBadge = new Label
+            {
+                Text = "🛒",
+                Font = new Font("Segoe UI Emoji", 32F),
+                ForeColor = Color.White,
+                Location = new Point(26, 26),
+                Size = new Size(80, 62),
+                TextAlign = ContentAlignment.MiddleLeft
+            };
+
+            Label lblBrandName = new Label
+            {
+                Text = "TẠP HÓA PHỐ THỊ",
+                Font = new Font("Segoe UI", 16.5F, FontStyle.Bold),
+                ForeColor = Color.White,
+                Location = new Point(28, 96),
+                Size = new Size(330, 38),
+                AutoEllipsis = false,
+                UseMnemonic = false
+            };
+
+            Panel accentBar = new Panel
+            {
+                BackColor = Color.FromArgb(59, 130, 246),
+                Location = new Point(30, 140),
+                Size = new Size(64, 4)
+            };
+
+            Label lblBrandSub = new Label
+            {
+                Text = "Phần mềm Quản lý\nCửa hàng Tiện lợi Thông minh",
+                Font = new Font("Segoe UI", 10.2F, FontStyle.Regular),
+                ForeColor = Color.FromArgb(203, 213, 225),
+                Location = new Point(28, 154),
+                Size = new Size(330, 50),
+                UseMnemonic = false
+            };
+
+            Panel card1 = CreateFeatureCard(28, 220, "⚡", "Bán hàng POS tốc độ cao", "Quét mã vạch & thanh toán tức thì", Color.FromArgb(59, 130, 246));
+            Panel card2 = CreateFeatureCard(28, 282, "📦", "Quản lý Kho & Danh mục", "Kiểm soát tồn kho theo thời gian thực", Color.FromArgb(16, 185, 129));
+            Panel card3 = CreateFeatureCard(28, 344, "⭐", "Khách hàng & Tích điểm", "Tự động tích điểm, nâng hạng hội viên", Color.FromArgb(245, 158, 11));
+            Panel card4 = CreateFeatureCard(28, 406, "🛡", "Phân quyền bảo mật 3 vai trò", "Admin  •  Cashier  •  Warehouse (JWT)", Color.FromArgb(139, 92, 246));
+
+            Panel footerDivider = new Panel
+            {
+                BackColor = Color.FromArgb(45, 59, 85),
+                Location = new Point(28, 484),
+                Size = new Size(324, 1)
+            };
+
+            Label lblFooterBrand = new Label
+            {
+                Text = "Tạp hóa Phố Thị  •  Phiên bản 4.0 (.NET 9)",
+                Font = new Font("Segoe UI", 8.5F),
+                ForeColor = Color.FromArgb(148, 163, 184),
+                Location = new Point(28, 498),
+                Size = new Size(324, 28),
+                TextAlign = ContentAlignment.MiddleLeft,
+                UseMnemonic = false
+            };
+
+            panelBrand.Controls.AddRange(new Control[]
+            {
+                lblBadge,
+                lblBrandName,
+                accentBar,
+                lblBrandSub,
+                card1,
+                card2,
+                card3,
+                card4,
+                footerDivider,
+                lblFooterBrand
+            });
+
+            // ==================== PANEL PHẢI: FORM ĐĂNG NHẬP ====================
+            Panel panelForm = new Panel
+            {
+                Dock = DockStyle.Fill,
+                BackColor = Color.White
+            };
 
             Label lblTitle = new Label
             {
-                Text = "MINI SUPERMARKET",
-                Font = new Font("Segoe UI", 22, FontStyle.Bold),
-                ForeColor = Color.DarkBlue,
-                AutoSize = false,
-                TextAlign = ContentAlignment.MiddleCenter,
-                Location = new Point(30, 35),
-                Size = new Size(440, 50)
+                Text = "ĐĂNG NHẬP HỆ THỐNG",
+                Font = new Font("Segoe UI", 19F, FontStyle.Bold),
+                ForeColor = Color.FromArgb(15, 23, 42),
+                Location = new Point(60, 48),
+                Size = new Size(460, 44),
+                UseMnemonic = false
             };
 
             Label lblSubtitle = new Label
             {
-                Text = "ĐĂNG NHẬP HỆ THỐNG QUẢN LÝ",
-                Font = new Font("Segoe UI", 10),
-                ForeColor = Color.Gray,
-                AutoSize = false,
-                TextAlign = ContentAlignment.MiddleCenter,
-                Location = new Point(30, 85),
-                Size = new Size(440, 30)
+                Text = "Vui lòng nhập tài khoản nhân viên để bắt đầu ca làm việc",
+                Font = new Font("Segoe UI", 10F),
+                ForeColor = Color.FromArgb(100, 116, 139),
+                Location = new Point(60, 96),
+                Size = new Size(460, 32),
+                UseMnemonic = false
             };
 
             Label lblUsername = new Label
             {
-                Text = "Tên tài khoản:",
-                Location = new Point(65, 145),
+                Text = "Tên tài khoản",
+                Font = new Font("Segoe UI", 10F, FontStyle.Bold),
+                ForeColor = Color.FromArgb(51, 65, 85),
+                Location = new Point(60, 148),
                 AutoSize = true
             };
 
+            Panel pnlUserBox = CreateInputContainer(60, 176, 460, 46);
             txtUsername = new TextBox
             {
-                Location = new Point(65, 175),
-                Size = new Size(380, 35),
-                Font = new Font("Segoe UI", 11)
+                BorderStyle = BorderStyle.None,
+                Font = new Font("Segoe UI", 11.5F),
+                Location = new Point(14, 11),
+                Size = new Size(432, 26),
+                PlaceholderText = "Nhập username (VD: admin01, cashier01, ware01)"
             };
+            WireFocusBorder(txtUsername, pnlUserBox);
+            pnlUserBox.Controls.Add(txtUsername);
 
             Label lblPassword = new Label
             {
-                Text = "Mật khẩu:",
-                Location = new Point(65, 225),
+                Text = "Mật khẩu",
+                Font = new Font("Segoe UI", 10F, FontStyle.Bold),
+                ForeColor = Color.FromArgb(51, 65, 85),
+                Location = new Point(60, 240),
                 AutoSize = true
             };
 
+            Panel pnlPassBox = CreateInputContainer(60, 268, 460, 46);
             txtPassword = new TextBox
             {
-                Location = new Point(65, 255),
-                Size = new Size(380, 35),
-                Font = new Font("Segoe UI", 11),
-                UseSystemPasswordChar = true
+                BorderStyle = BorderStyle.None,
+                Font = new Font("Segoe UI", 11.5F),
+                Location = new Point(14, 11),
+                Size = new Size(432, 26),
+                UseSystemPasswordChar = true,
+                PlaceholderText = "Nhập mật khẩu..."
+            };
+            WireFocusBorder(txtPassword, pnlPassBox);
+            pnlPassBox.Controls.Add(txtPassword);
+
+            chkShowPassword = new CheckBox
+            {
+                Text = "Hiển thị mật khẩu",
+                Font = new Font("Segoe UI", 9.5F),
+                ForeColor = Color.FromArgb(71, 85, 105),
+                Location = new Point(60, 326),
+                AutoSize = true,
+                Cursor = Cursors.Hand
+            };
+            chkShowPassword.CheckedChanged += (_, _) =>
+            {
+                txtPassword.UseSystemPasswordChar = !chkShowPassword.Checked;
             };
 
             btnLogin = new Button
             {
                 Text = "ĐĂNG NHẬP",
-                Location = new Point(65, 310),
-                Size = new Size(380, 42),
-                BackColor = Color.RoyalBlue,
+                Location = new Point(60, 366),
+                Size = new Size(460, 50),
+                BackColor = Color.FromArgb(37, 99, 235),
                 ForeColor = Color.White,
                 FlatStyle = FlatStyle.Flat,
-                Font = new Font("Segoe UI", 11, FontStyle.Bold),
+                Font = new Font("Segoe UI", 11.5F, FontStyle.Bold),
                 Cursor = Cursors.Hand
             };
-
             btnLogin.FlatAppearance.BorderSize = 0;
+            btnLogin.FlatAppearance.MouseOverBackColor = Color.FromArgb(29, 78, 216);
+            btnLogin.FlatAppearance.MouseDownBackColor = Color.FromArgb(30, 64, 175);
             btnLogin.Click += btnLogin_Click;
 
             lblStatus = new Label
             {
                 Text = "",
-                Location = new Point(65, 360),
-                Size = new Size(380, 30),
-                ForeColor = Color.Red,
-                TextAlign = ContentAlignment.MiddleCenter
+                Location = new Point(60, 428),
+                Size = new Size(460, 38),
+                Font = new Font("Segoe UI", 10F, FontStyle.Regular),
+                ForeColor = Color.FromArgb(220, 38, 38),
+                TextAlign = ContentAlignment.MiddleCenter,
+                UseMnemonic = false
             };
 
-            txtPassword.KeyDown += (s, e) =>
+            Label lblHint = new Label
+            {
+                Text = "Tài khoản kiểm thử: admin01 • cashier01 • ware01  (Mật khẩu: 123456)",
+                Location = new Point(35, 496),
+                Size = new Size(510, 36),
+                Font = new Font("Segoe UI", 8.8F),
+                ForeColor = Color.FromArgb(148, 163, 184),
+                TextAlign = ContentAlignment.MiddleCenter,
+                UseMnemonic = false
+            };
+
+            txtPassword.KeyDown += (_, e) =>
             {
                 if (e.KeyCode == Keys.Enter)
                 {
@@ -126,41 +259,143 @@ namespace MiniSupermarket.WinForms
                 }
             };
 
-            this.Controls.AddRange(new Control[]
+            panelForm.Controls.AddRange(new Control[]
             {
                 lblTitle,
                 lblSubtitle,
                 lblUsername,
-                txtUsername,
+                pnlUserBox,
                 lblPassword,
-                txtPassword,
+                pnlPassBox,
+                chkShowPassword,
                 btnLogin,
-                lblStatus
+                lblStatus,
+                lblHint
             });
 
+            this.Controls.Add(panelForm);
+            this.Controls.Add(panelBrand);
             this.AcceptButton = btnLogin;
+
+            this.ResumeLayout(false);
+        }
+
+        private static Panel CreateFeatureCard(int x, int y, string icon, string title, string subtitle, Color accentColor)
+        {
+            Panel card = new Panel
+            {
+                Location = new Point(x, y),
+                Size = new Size(324, 52),
+                BackColor = Color.FromArgb(32, 41, 66)
+            };
+
+            Panel leftBar = new Panel
+            {
+                Dock = DockStyle.Left,
+                Width = 4,
+                BackColor = accentColor
+            };
+
+            Label lblIcon = new Label
+            {
+                Text = icon,
+                Font = new Font("Segoe UI Emoji", 13.5F),
+                ForeColor = accentColor,
+                Location = new Point(10, 7),
+                Size = new Size(36, 36),
+                TextAlign = ContentAlignment.MiddleCenter,
+                UseMnemonic = false
+            };
+
+            Label lblCardTitle = new Label
+            {
+                Text = title,
+                Font = new Font("Segoe UI", 9.2F, FontStyle.Bold),
+                ForeColor = Color.FromArgb(248, 250, 252),
+                Location = new Point(50, 6),
+                Size = new Size(268, 21),
+                UseMnemonic = false
+            };
+
+            Label lblCardSub = new Label
+            {
+                Text = subtitle,
+                Font = new Font("Segoe UI", 8F, FontStyle.Regular),
+                ForeColor = Color.FromArgb(148, 163, 184),
+                Location = new Point(50, 27),
+                Size = new Size(268, 19),
+                UseMnemonic = false
+            };
+
+            card.Controls.Add(lblCardTitle);
+            card.Controls.Add(lblCardSub);
+            card.Controls.Add(lblIcon);
+            card.Controls.Add(leftBar);
+            return card;
+        }
+
+        private static Panel CreateInputContainer(int x, int y, int width, int height)
+        {
+            Panel container = new Panel
+            {
+                Location = new Point(x, y),
+                Size = new Size(width, height),
+                BackColor = Color.FromArgb(248, 250, 252),
+                Tag = Color.FromArgb(203, 213, 225)
+            };
+
+            container.Paint += (s, e) =>
+            {
+                if (s is Panel p && p.Tag is Color borderColor)
+                {
+                    using Pen pen = new Pen(borderColor, 1.5F);
+                    e.Graphics.DrawRectangle(pen, 0, 0, p.Width - 1, p.Height - 1);
+                }
+            };
+
+            return container;
+        }
+
+        private static void WireFocusBorder(TextBox textBox, Panel container)
+        {
+            textBox.BackColor = container.BackColor;
+
+            textBox.Enter += (_, _) =>
+            {
+                container.BackColor = Color.White;
+                textBox.BackColor = Color.White;
+                container.Tag = Color.FromArgb(37, 99, 235);
+                container.Invalidate();
+            };
+
+            textBox.Leave += (_, _) =>
+            {
+                container.BackColor = Color.FromArgb(248, 250, 252);
+                textBox.BackColor = container.BackColor;
+                container.Tag = Color.FromArgb(203, 213, 225);
+                container.Invalidate();
+            };
         }
 
         // ==========================================
         // 2. XỬ LÝ ĐĂNG NHẬP
         // ==========================================
 
-        private async void btnLogin_Click(
-            object sender, EventArgs e)
+        private async void btnLogin_Click(object? sender, EventArgs e)
         {
             string username = txtUsername.Text.Trim();
             string password = txtPassword.Text;
 
             if (string.IsNullOrWhiteSpace(username))
             {
-                MessageBox.Show("Vui lòng nhập tên tài khoản!");
+                MessageBox.Show("Vui lòng nhập tên tài khoản!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 txtUsername.Focus();
                 return;
             }
 
             if (string.IsNullOrWhiteSpace(password))
             {
-                MessageBox.Show("Vui lòng nhập mật khẩu!");
+                MessageBox.Show("Vui lòng nhập mật khẩu!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 txtPassword.Focus();
                 return;
             }
@@ -169,8 +404,8 @@ namespace MiniSupermarket.WinForms
             {
                 btnLogin.Enabled = false;
                 btnLogin.Text = "ĐANG ĐĂNG NHẬP...";
-                lblStatus.ForeColor = Color.DarkBlue;
-                lblStatus.Text = "Đang kết nối máy chủ...";
+                lblStatus.ForeColor = Color.FromArgb(37, 99, 235);
+                lblStatus.Text = "Đang xác thực với máy chủ...";
 
                 var loginData = new
                 {
@@ -179,16 +414,15 @@ namespace MiniSupermarket.WinForms
                 };
 
                 HttpResponseMessage response =
-                    await _client.PostAsJsonAsync(
-                        ApiUrl, loginData);
+                    await _client.PostAsJsonAsync(ApiUrl, loginData);
 
                 string responseBody =
                     await response.Content.ReadAsStringAsync();
 
                 if (!response.IsSuccessStatusCode)
                 {
-                    lblStatus.ForeColor = Color.Red;
-                    lblStatus.Text = "Đăng nhập thất bại!";
+                    lblStatus.ForeColor = Color.FromArgb(220, 38, 38);
+                    lblStatus.Text = "Sai tài khoản, mật khẩu hoặc tài khoản bị khóa!";
 
                     MessageBox.Show(
                         "Không thể đăng nhập!\n" + responseBody,
@@ -228,8 +462,6 @@ namespace MiniSupermarket.WinForms
                     "role",
                     "currentRole");
 
-                // Nếu API không trả Role riêng,
-                // đọc Role từ JWT Token.
                 if (string.IsNullOrWhiteSpace(role))
                 {
                     role = GetRoleFromJwt(token);
@@ -246,25 +478,30 @@ namespace MiniSupermarket.WinForms
                     return;
                 }
 
+                string fullName = FindJsonValue(root, "fullName");
+                string resolvedUsername = FindJsonValue(root, "username");
+
                 // Lưu thông tin đăng nhập
                 SessionManager.JwtToken = token;
                 SessionManager.CurrentRole = role;
-                SessionManager.CurrentUsername = username;
+                SessionManager.CurrentUsername = string.IsNullOrWhiteSpace(resolvedUsername) ? username : resolvedUsername;
+                SessionManager.CurrentFullName = fullName;
+                ApiClientService.SetBearerToken(token);
 
-                lblStatus.ForeColor = Color.Green;
+                lblStatus.ForeColor = Color.FromArgb(21, 128, 61);
                 lblStatus.Text = "Đăng nhập thành công!";
 
                 MessageBox.Show(
                     "Đăng nhập thành công!\n" +
-                    "Tài khoản: " + username + "\n" +
+                    "Tài khoản: " + SessionManager.CurrentUsername + "\n" +
+                    (string.IsNullOrWhiteSpace(fullName) ? "" : "Nhân viên: " + fullName + "\n") +
                     "Vai trò: " + role,
                     "Thông báo",
                     MessageBoxButtons.OK,
                     MessageBoxIcon.Information);
 
-                // Mở Form quản lý khách hàng
-                FormCustomerManagement mainForm =
-                    new FormCustomerManagement();
+                // Mở khung điều khiển trung tâm FormMainShell (Single-Form Architecture)
+                FormMainShell mainForm = new FormMainShell();
 
                 this.Hide();
 
@@ -273,7 +510,8 @@ namespace MiniSupermarket.WinForms
                     if (mainForm.IsLogoutRequested)
                     {
                         txtPassword.Clear();
-                        lblStatus.ForeColor = Color.Gray;
+                        chkShowPassword.Checked = false;
+                        lblStatus.ForeColor = Color.FromArgb(100, 116, 139);
                         lblStatus.Text = "Đã đăng xuất. Vui lòng đăng nhập lại.";
                         this.Show();
                         txtUsername.Focus();
@@ -342,11 +580,9 @@ namespace MiniSupermarket.WinForms
                             name,
                             StringComparison.OrdinalIgnoreCase))
                         {
-                            if (property.Value.ValueKind ==
-                                JsonValueKind.String)
+                            if (property.Value.ValueKind == JsonValueKind.String)
                             {
-                                return property.Value.GetString()
-                                    ?? string.Empty;
+                                return property.Value.GetString() ?? string.Empty;
                             }
                         }
                     }
@@ -354,9 +590,7 @@ namespace MiniSupermarket.WinForms
 
                 foreach (JsonProperty property in element.EnumerateObject())
                 {
-                    string result = FindJsonValue(
-                        property.Value, names);
-
+                    string result = FindJsonValue(property.Value, names);
                     if (!string.IsNullOrWhiteSpace(result))
                         return result;
                 }
@@ -374,16 +608,10 @@ namespace MiniSupermarket.WinForms
             try
             {
                 string[] parts = token.Split('.');
-
                 if (parts.Length != 3)
                     return string.Empty;
 
-                string payload = parts[1];
-
-                payload = payload
-                    .Replace('-', '+')
-                    .Replace('_', '/');
-
+                string payload = parts[1].Replace('-', '+').Replace('_', '/');
                 switch (payload.Length % 4)
                 {
                     case 2:
@@ -395,12 +623,9 @@ namespace MiniSupermarket.WinForms
                 }
 
                 byte[] bytes = Convert.FromBase64String(payload);
-
                 string json = Encoding.UTF8.GetString(bytes);
 
-                using JsonDocument document =
-                    JsonDocument.Parse(json);
-
+                using JsonDocument document = JsonDocument.Parse(json);
                 return FindJsonValue(
                     document.RootElement,
                     "role",

@@ -84,10 +84,10 @@ namespace MiniSupermarket.WinForms
             this.SuspendLayout();
 
             this.Text = "QUẢN LÝ DANH MỤC SẢN PHẨM";
-            this.Size = new Size(1000, 700);
-            this.MinimumSize = new Size(850, 600);
+            this.Size = new Size(1000, 620);
+            this.AutoScroll = true;
             this.StartPosition = FormStartPosition.CenterScreen;
-            this.BackColor = Color.WhiteSmoke;
+            this.BackColor = Color.FromArgb(244, 245, 247);
             this.Font = new Font("Segoe UI", 10);
 
             // Tiêu đề
@@ -198,7 +198,8 @@ namespace MiniSupermarket.WinForms
             {
                 Name = "dgvCategories",
                 Location = new Point(40, 360),
-                Size = new Size(900, 260),
+                Size = new Size(920, 230),
+                Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right,
                 ReadOnly = true,
                 AllowUserToAddRows = false,
                 AllowUserToDeleteRows = false,
@@ -290,6 +291,13 @@ namespace MiniSupermarket.WinForms
         private async void FormCategoryManagement_Load(
             object sender, EventArgs e)
         {
+            // Khi được nhúng vào FormMainShell, ẩn các nút điều hướng/đăng xuất cũ
+            if (!this.TopLevel)
+            {
+                btnOpenCustomers.Visible = false;
+                btnLogout.Visible = false;
+            }
+
             if (!string.IsNullOrWhiteSpace(SessionManager.CurrentRole))
             {
                 this.Text = $"QUẢN LÝ DANH MỤC SẢN PHẨM - Quyền hiện tại: {SessionManager.CurrentRole}";

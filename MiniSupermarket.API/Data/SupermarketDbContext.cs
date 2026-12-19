@@ -19,23 +19,23 @@ namespace MiniSupermarket.API.Data
         {
             base.OnModelCreating(modelBuilder);
 
-            // 1. BẢNG USERS (15 Nhân viên & Phân quyền)
+            // 1. BẢNG USERS (15 Tài khoản phân quyền Admin / Cashier / Warehouse)
             modelBuilder.Entity<User>().HasData(
-                new User { UserId = 1, Username = "admin", PasswordHash = "123456", FullName = "Lê Thanh Dinh", Role = "Admin", IsActive = true },
-                new User { UserId = 2, Username = "admin02", PasswordHash = "123456", FullName = "Nguyễn Hoàng Minh", Role = "Admin", IsActive = true },
-                new User { UserId = 3, Username = "cashier01", PasswordHash = "123456", FullName = "Trần Thị Thu Hà", Role = "Cashier", IsActive = true },
-                new User { UserId = 4, Username = "cashier02", PasswordHash = "123456", FullName = "Phạm Ngọc Ánh", Role = "Cashier", IsActive = true },
-                new User { UserId = 5, Username = "cashier03", PasswordHash = "123456", FullName = "Võ Minh Tuấn", Role = "Cashier", IsActive = true },
-                new User { UserId = 6, Username = "cashier04", PasswordHash = "123456", FullName = "Đặng Thùy Linh", Role = "Cashier", IsActive = true },
-                new User { UserId = 7, Username = "cashier05", PasswordHash = "123456", FullName = "Bùi Quốc Bảo", Role = "Cashier", IsActive = true },
-                new User { UserId = 8, Username = "cashier06", PasswordHash = "123456", FullName = "Huỳnh Thanh Trúc", Role = "Cashier", IsActive = true },
-                new User { UserId = 9, Username = "cashier07", PasswordHash = "123456", FullName = "Ngô Gia Huy", Role = "Cashier", IsActive = false },
-                new User { UserId = 10, Username = "warehouse01", PasswordHash = "123456", FullName = "Đỗ Văn Hùng", Role = "Warehouse", IsActive = true },
-                new User { UserId = 11, Username = "warehouse02", PasswordHash = "123456", FullName = "Lý Thị Mai Phương", Role = "Warehouse", IsActive = true },
-                new User { UserId = 12, Username = "warehouse03", PasswordHash = "123456", FullName = "Trịnh Công Sơn", Role = "Warehouse", IsActive = true },
-                new User { UserId = 13, Username = "warehouse04", PasswordHash = "123456", FullName = "Phan Hữu Phước", Role = "Warehouse", IsActive = true },
-                new User { UserId = 14, Username = "warehouse05", PasswordHash = "123456", FullName = "Dương Ngọc Diệp", Role = "Warehouse", IsActive = false },
-                new User { UserId = 15, Username = "supervisor01", PasswordHash = "123456", FullName = "Hoàng Anh Tuấn", Role = "Admin", IsActive = true }
+                new User { UserId = 1, Username = "admin01", PasswordHash = "123456", FullName = "Lê Thanh Dinh", Role = "Admin", IsActive = true },
+                new User { UserId = 2, Username = "admin02", PasswordHash = "123456", FullName = "Trần Giám Đốc", Role = "Admin", IsActive = true },
+                new User { UserId = 3, Username = "cashier01", PasswordHash = "123456", FullName = "Lê Thu Ngân", Role = "Cashier", IsActive = true },
+                new User { UserId = 4, Username = "cashier02", PasswordHash = "123456", FullName = "Phạm Bán Hàng", Role = "Cashier", IsActive = true },
+                new User { UserId = 5, Username = "cashier03", PasswordHash = "123456", FullName = "Hoàng Thu Ngân", Role = "Cashier", IsActive = true },
+                new User { UserId = 6, Username = "cashier04", PasswordHash = "123456", FullName = "Vũ Thị Quầy", Role = "Cashier", IsActive = true },
+                new User { UserId = 7, Username = "cashier05", PasswordHash = "123456", FullName = "Đỗ Bán Lẻ", Role = "Cashier", IsActive = true },
+                new User { UserId = 8, Username = "ware01", PasswordHash = "123456", FullName = "Ngô Quản Kho", Role = "Warehouse", IsActive = true },
+                new User { UserId = 9, Username = "ware02", PasswordHash = "123456", FullName = "Bùi Kiểm Kê", Role = "Warehouse", IsActive = true },
+                new User { UserId = 10, Username = "ware03", PasswordHash = "123456", FullName = "Dương Thủ Kho", Role = "Warehouse", IsActive = true },
+                new User { UserId = 11, Username = "ware04", PasswordHash = "123456", FullName = "Lý Nhập Hàng", Role = "Warehouse", IsActive = true },
+                new User { UserId = 12, Username = "admin_backup", PasswordHash = "123456", FullName = "Đặng Hỗ Trợ", Role = "Admin", IsActive = true },
+                new User { UserId = 13, Username = "cashier06", PasswordHash = "123456", FullName = "Hồ Ca Chiều", Role = "Cashier", IsActive = true },
+                new User { UserId = 14, Username = "ware05", PasswordHash = "123456", FullName = "Trương Vận Chuyển", Role = "Warehouse", IsActive = true },
+                new User { UserId = 15, Username = "supervisor", PasswordHash = "123456", FullName = "Mai Giám Sát", Role = "Admin", IsActive = true }
             );
 
             // 2. BẢNG CATEGORIES (15 Nhóm hàng Tạp hóa Phố Thị)

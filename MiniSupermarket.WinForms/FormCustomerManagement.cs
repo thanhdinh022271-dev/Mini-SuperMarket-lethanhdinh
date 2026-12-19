@@ -80,10 +80,10 @@ namespace MiniSupermarket.WinForms
             this.SuspendLayout();
 
             this.Text = "QUẢN LÝ KHÁCH HÀNG";
-            this.Size = new Size(1100, 760);
-            this.MinimumSize = new Size(950, 650);
+            this.Size = new Size(1040, 620);
+            this.AutoScroll = true;
             this.StartPosition = FormStartPosition.CenterScreen;
-            this.BackColor = Color.WhiteSmoke;
+            this.BackColor = Color.FromArgb(244, 245, 247);
             this.Font = new Font("Segoe UI", 10);
 
             // Tiêu đề
@@ -134,7 +134,7 @@ namespace MiniSupermarket.WinForms
             {
                 Name = "txtAddress",
                 Location = new Point(690, 87),
-                Size = new Size(345, 60),
+                Size = new Size(310, 60),
                 Multiline = true,
                 ScrollBars = ScrollBars.Vertical
             };
@@ -248,7 +248,8 @@ namespace MiniSupermarket.WinForms
             {
                 Name = "dgvCustomers",
                 Location = new Point(35, 435),
-                Size = new Size(1000, 250),
+                Size = new Size(965, 175),
+                Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right,
 
                 ReadOnly = true,
                 AllowUserToAddRows = false,
@@ -351,8 +352,15 @@ namespace MiniSupermarket.WinForms
         private async void FormCustomerManagement_Load(
             object sender, EventArgs e)
         {
+            // Khi được nhúng vào FormMainShell, ẩn các nút chuyển form/đăng xuất cũ
+            if (!this.TopLevel)
+            {
+                btnOpenCategories.Visible = false;
+                btnLogout.Visible = false;
+            }
+
             // Chỉ Admin mới được phép thao tác nút Xóa khách hàng.
-            if (SessionManager.CurrentRole != "Admin")
+            if (!string.Equals(SessionManager.CurrentRole, "Admin", StringComparison.OrdinalIgnoreCase))
             {
                 btnDelete.Enabled = false;
                 btnDelete.Text = "Xóa (Chỉ Admin)";
