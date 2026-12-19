@@ -219,11 +219,11 @@ namespace MiniSupermarket.WinForms
         {
             if (!HasRole("Admin"))
             {
-                MessageBox.Show("Bạn không có quyền xem dữ liệu tài chính của siêu thị!", "Từ chối", MessageBoxButtons.OK, MessageBoxIcon.Stop);
+                MessageBox.Show("Bạn không có quyền xem dữ liệu tài chính của Tạp hóa Phố Thị!", "Từ chối", MessageBoxButtons.OK, MessageBoxIcon.Stop);
                 return;
             }
 
-            OpenChildForm(new FormQuickReport(), "BÁO CÁO DOANH THU & HIỆU SUẤT CA BÁN", btnReports);
+            OpenChildForm(new FormQuickReport(), "BÁO CÁO DOANH THU & HIỆU SUẤT – TẠP HÓA PHỐ THỊ", btnReports);
         }
 
         // 6. Quản trị Tài khoản Người dùng (Chỉ Admin - Phân quyền hai lớp cấp Action)

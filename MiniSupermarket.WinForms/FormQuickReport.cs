@@ -52,7 +52,7 @@ namespace MiniSupermarket.WinForms
             // Bảo vệ phân quyền hai lớp (Defense-in-Depth) ngay bên trong Form con
             if (!string.Equals(SessionManager.CurrentRole, "Admin", StringComparison.OrdinalIgnoreCase))
             {
-                MessageBox.Show("Bạn không có quyền xem dữ liệu tài chính của siêu thị!", "Từ chối", MessageBoxButtons.OK, MessageBoxIcon.Stop);
+                MessageBox.Show("Bạn không có quyền xem dữ liệu tài chính của Tạp hóa Phố Thị!", "Từ chối", MessageBoxButtons.OK, MessageBoxIcon.Stop);
                 Close();
                 return;
             }
