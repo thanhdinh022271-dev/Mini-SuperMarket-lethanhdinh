@@ -10,13 +10,29 @@ namespace MiniSupermarket.WinForms
 
         private TableLayoutPanel layoutRoot = null!;
         private Panel panelLeft = null!;
+        private TableLayoutPanel layoutLeftSplit = null!;
+
+        // Khu vực trên (Giỏ hàng & Ô quét mã vạch)
+        private Panel panelCartSection = null!;
         private Panel panelBarcodeTop = null!;
         private Label lblBarcodePrompt = null!;
+        private FlowLayoutPanel flowBarcodeBar = null!;
         private TextBox txtBarcode = null!;
         private Button btnAddBarcode = null!;
         private Button btnRemoveSelected = null!;
         private DataGridView dgvCart = null!;
 
+        // Khu vực dưới (Bảng mã vạch sản phẩm cho Cashier quét nhanh)
+        private Panel panelCatalogSection = null!;
+        private Panel panelCatalogTop = null!;
+        private Label lblCatalogHeader = null!;
+        private FlowLayoutPanel flowCatalogBar = null!;
+        private TextBox txtSearchCatalog = null!;
+        private Button btnQuickScan = null!;
+        private Button btnReloadCatalog = null!;
+        private DataGridView dgvProductBarcodes = null!;
+
+        // Khu vực phải (Thông tin khách hàng & Thanh toán)
         private Panel panelRight = null!;
         private Label lblPaymentHeader = null!;
         private Label lblPhoneCaption = null!;
@@ -45,12 +61,25 @@ namespace MiniSupermarket.WinForms
         {
             layoutRoot = new TableLayoutPanel();
             panelLeft = new Panel();
+            layoutLeftSplit = new TableLayoutPanel();
+
+            panelCartSection = new Panel();
             panelBarcodeTop = new Panel();
             lblBarcodePrompt = new Label();
+            flowBarcodeBar = new FlowLayoutPanel();
             txtBarcode = new TextBox();
             btnAddBarcode = new Button();
             btnRemoveSelected = new Button();
             dgvCart = new DataGridView();
+
+            panelCatalogSection = new Panel();
+            panelCatalogTop = new Panel();
+            lblCatalogHeader = new Label();
+            flowCatalogBar = new FlowLayoutPanel();
+            txtSearchCatalog = new TextBox();
+            btnQuickScan = new Button();
+            btnReloadCatalog = new Button();
+            dgvProductBarcodes = new DataGridView();
 
             panelRight = new Panel();
             lblPaymentHeader = new Label();
@@ -68,9 +97,16 @@ namespace MiniSupermarket.WinForms
             btnClearCart = new Button();
 
             ((System.ComponentModel.ISupportInitialize)dgvCart).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)dgvProductBarcodes).BeginInit();
             layoutRoot.SuspendLayout();
             panelLeft.SuspendLayout();
+            layoutLeftSplit.SuspendLayout();
+            panelCartSection.SuspendLayout();
             panelBarcodeTop.SuspendLayout();
+            flowBarcodeBar.SuspendLayout();
+            panelCatalogSection.SuspendLayout();
+            panelCatalogTop.SuspendLayout();
+            flowCatalogBar.SuspendLayout();
             panelRight.SuspendLayout();
             SuspendLayout();
 
@@ -81,38 +117,52 @@ namespace MiniSupermarket.WinForms
             layoutRoot.RowCount = 1;
             layoutRoot.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
             layoutRoot.Dock = DockStyle.Fill;
-            layoutRoot.Padding = new Padding(14);
+            layoutRoot.Padding = new Padding(12);
             layoutRoot.BackColor = Color.FromArgb(244, 245, 247);
 
-            // ==================== LEFT PANEL (65%): Barcode + Cart ====================
+            // ==================== LEFT PANEL (65%): Cart (Top) + Barcode Table (Bottom) ====================
             panelLeft.Dock = DockStyle.Fill;
-            panelLeft.BackColor = Color.White;
-            panelLeft.Padding = new Padding(14);
+            panelLeft.BackColor = Color.Transparent;
             panelLeft.Margin = new Padding(0, 0, 10, 0);
 
-            lblBarcodePrompt.Text = "Quét hoặc nhập mã vạch (VD: 8936011110011) rồi nhấn Enter:";
+            layoutLeftSplit.ColumnCount = 1;
+            layoutLeftSplit.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100F));
+            layoutLeftSplit.RowCount = 2;
+            layoutLeftSplit.RowStyles.Add(new RowStyle(SizeType.Percent, 50F));
+            layoutLeftSplit.RowStyles.Add(new RowStyle(SizeType.Percent, 50F));
+            layoutLeftSplit.Dock = DockStyle.Fill;
+            layoutLeftSplit.Margin = new Padding(0);
+
+            // ---------- TOP HALF: Ô quét mã vạch + Giỏ hàng thanh toán ----------
+            panelCartSection.Dock = DockStyle.Fill;
+            panelCartSection.BackColor = Color.White;
+            panelCartSection.Padding = new Padding(12);
+            panelCartSection.Margin = new Padding(0, 0, 0, 8);
+
+            lblBarcodePrompt.Text = "Quét hoặc nhập mã vạch sản phẩm rồi nhấn Enter (hoặc chọn từ bảng mã vạch bên dưới):";
             lblBarcodePrompt.Font = new Font("Segoe UI", 9.5F, FontStyle.Bold);
             lblBarcodePrompt.ForeColor = Color.FromArgb(30, 41, 59);
-            lblBarcodePrompt.Location = new Point(0, 4);
-            lblBarcodePrompt.AutoSize = true;
+            lblBarcodePrompt.Dock = DockStyle.Top;
+            lblBarcodePrompt.Height = 24;
+            lblBarcodePrompt.UseMnemonic = false;
 
             txtBarcode.Name = "txtBarcode";
-            txtBarcode.Font = new Font("Segoe UI", 12F);
-            txtBarcode.Location = new Point(0, 30);
-            txtBarcode.Size = new Size(340, 32);
-            txtBarcode.PlaceholderText = "Nhập mã vạch sản phẩm...";
+            txtBarcode.Font = new Font("Segoe UI", 11F);
+            txtBarcode.Size = new Size(275, 32);
+            txtBarcode.Margin = new Padding(0, 2, 8, 0);
+            txtBarcode.PlaceholderText = "Nhập hoặc quét mã vạch...";
             txtBarcode.KeyDown += txtBarcode_KeyDown;
 
             btnAddBarcode.Name = "btnAddBarcode";
-            btnAddBarcode.Text = "+ Thêm SP";
+            btnAddBarcode.Text = "+ Thêm vào giỏ";
             btnAddBarcode.Font = new Font("Segoe UI", 9.5F, FontStyle.Bold);
             btnAddBarcode.BackColor = Color.FromArgb(37, 99, 235);
             btnAddBarcode.ForeColor = Color.White;
             btnAddBarcode.FlatStyle = FlatStyle.Flat;
             btnAddBarcode.FlatAppearance.BorderSize = 0;
             btnAddBarcode.Cursor = Cursors.Hand;
-            btnAddBarcode.Location = new Point(350, 29);
-            btnAddBarcode.Size = new Size(105, 34);
+            btnAddBarcode.Size = new Size(125, 32);
+            btnAddBarcode.Margin = new Padding(0, 2, 8, 0);
             btnAddBarcode.Click += btnAddBarcode_Click;
 
             btnRemoveSelected.Name = "btnRemoveSelected";
@@ -123,16 +173,22 @@ namespace MiniSupermarket.WinForms
             btnRemoveSelected.FlatStyle = FlatStyle.Flat;
             btnRemoveSelected.FlatAppearance.BorderSize = 0;
             btnRemoveSelected.Cursor = Cursors.Hand;
-            btnRemoveSelected.Location = new Point(465, 29);
-            btnRemoveSelected.Size = new Size(100, 34);
+            btnRemoveSelected.Size = new Size(95, 32);
+            btnRemoveSelected.Margin = new Padding(0, 2, 0, 0);
             btnRemoveSelected.Click += btnRemoveSelected_Click;
 
+            flowBarcodeBar.Dock = DockStyle.Fill;
+            flowBarcodeBar.FlowDirection = FlowDirection.LeftToRight;
+            flowBarcodeBar.WrapContents = false;
+            flowBarcodeBar.AutoScroll = true;
+            flowBarcodeBar.Controls.Add(txtBarcode);
+            flowBarcodeBar.Controls.Add(btnAddBarcode);
+            flowBarcodeBar.Controls.Add(btnRemoveSelected);
+
             panelBarcodeTop.Dock = DockStyle.Top;
-            panelBarcodeTop.Height = 76;
+            panelBarcodeTop.Height = 68;
+            panelBarcodeTop.Controls.Add(flowBarcodeBar);
             panelBarcodeTop.Controls.Add(lblBarcodePrompt);
-            panelBarcodeTop.Controls.Add(txtBarcode);
-            panelBarcodeTop.Controls.Add(btnAddBarcode);
-            panelBarcodeTop.Controls.Add(btnRemoveSelected);
 
             dgvCart.Name = "dgvCart";
             dgvCart.Dock = DockStyle.Fill;
@@ -144,11 +200,91 @@ namespace MiniSupermarket.WinForms
             dgvCart.RowHeadersVisible = false;
             dgvCart.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
             dgvCart.MultiSelect = false;
-            dgvCart.Font = new Font("Segoe UI", 10F);
-            dgvCart.RowTemplate.Height = 32;
+            dgvCart.Font = new Font("Segoe UI", 9.5F);
+            dgvCart.RowTemplate.Height = 30;
 
-            panelLeft.Controls.Add(dgvCart);
-            panelLeft.Controls.Add(panelBarcodeTop);
+            panelCartSection.Controls.Add(dgvCart);
+            panelCartSection.Controls.Add(panelBarcodeTop);
+
+            // ---------- BOTTOM HALF: Bảng mã vạch sản phẩm cho Cashier ----------
+            panelCatalogSection.Dock = DockStyle.Fill;
+            panelCatalogSection.BackColor = Color.White;
+            panelCatalogSection.Padding = new Padding(12);
+            panelCatalogSection.Margin = new Padding(0);
+
+            lblCatalogHeader.Text = "BẢNG MÃ VẠCH SẢN PHẨM — TẠP HÓA PHỐ THỊ (Click chọn mã | Nhấn đúp để quét nhanh vào giỏ)";
+            lblCatalogHeader.Font = new Font("Segoe UI", 9.5F, FontStyle.Bold);
+            lblCatalogHeader.ForeColor = Color.FromArgb(24, 30, 48);
+            lblCatalogHeader.Dock = DockStyle.Top;
+            lblCatalogHeader.Height = 24;
+            lblCatalogHeader.UseMnemonic = false;
+
+            txtSearchCatalog.Name = "txtSearchCatalog";
+            txtSearchCatalog.Font = new Font("Segoe UI", 10F);
+            txtSearchCatalog.Size = new Size(275, 30);
+            txtSearchCatalog.Margin = new Padding(0, 2, 8, 0);
+            txtSearchCatalog.PlaceholderText = "Lọc nhanh theo mã vạch hoặc tên sản phẩm...";
+            txtSearchCatalog.TextChanged += txtSearchCatalog_TextChanged;
+
+            btnQuickScan.Name = "btnQuickScan";
+            btnQuickScan.Text = "Quét mã chọn";
+            btnQuickScan.Font = new Font("Segoe UI", 9.5F, FontStyle.Bold);
+            btnQuickScan.BackColor = Color.FromArgb(14, 116, 144);
+            btnQuickScan.ForeColor = Color.White;
+            btnQuickScan.FlatStyle = FlatStyle.Flat;
+            btnQuickScan.FlatAppearance.BorderSize = 0;
+            btnQuickScan.Cursor = Cursors.Hand;
+            btnQuickScan.Size = new Size(125, 30);
+            btnQuickScan.Margin = new Padding(0, 2, 8, 0);
+            btnQuickScan.Click += btnQuickScan_Click;
+
+            btnReloadCatalog.Name = "btnReloadCatalog";
+            btnReloadCatalog.Text = "Tải lại";
+            btnReloadCatalog.Font = new Font("Segoe UI", 9.5F, FontStyle.Bold);
+            btnReloadCatalog.BackColor = Color.FromArgb(100, 116, 139);
+            btnReloadCatalog.ForeColor = Color.White;
+            btnReloadCatalog.FlatStyle = FlatStyle.Flat;
+            btnReloadCatalog.FlatAppearance.BorderSize = 0;
+            btnReloadCatalog.Cursor = Cursors.Hand;
+            btnReloadCatalog.Size = new Size(80, 30);
+            btnReloadCatalog.Margin = new Padding(0, 2, 0, 0);
+            btnReloadCatalog.Click += btnReloadCatalog_Click;
+
+            flowCatalogBar.Dock = DockStyle.Fill;
+            flowCatalogBar.FlowDirection = FlowDirection.LeftToRight;
+            flowCatalogBar.WrapContents = false;
+            flowCatalogBar.AutoScroll = true;
+            flowCatalogBar.Controls.Add(txtSearchCatalog);
+            flowCatalogBar.Controls.Add(btnQuickScan);
+            flowCatalogBar.Controls.Add(btnReloadCatalog);
+
+            panelCatalogTop.Dock = DockStyle.Top;
+            panelCatalogTop.Height = 64;
+            panelCatalogTop.Controls.Add(flowCatalogBar);
+            panelCatalogTop.Controls.Add(lblCatalogHeader);
+
+            dgvProductBarcodes.Name = "dgvProductBarcodes";
+            dgvProductBarcodes.Dock = DockStyle.Fill;
+            dgvProductBarcodes.BackgroundColor = Color.White;
+            dgvProductBarcodes.BorderStyle = BorderStyle.FixedSingle;
+            dgvProductBarcodes.AllowUserToAddRows = false;
+            dgvProductBarcodes.AllowUserToDeleteRows = false;
+            dgvProductBarcodes.ReadOnly = true;
+            dgvProductBarcodes.RowHeadersVisible = false;
+            dgvProductBarcodes.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
+            dgvProductBarcodes.MultiSelect = false;
+            dgvProductBarcodes.Font = new Font("Segoe UI", 9.5F);
+            dgvProductBarcodes.RowTemplate.Height = 28;
+            dgvProductBarcodes.AlternatingRowsDefaultCellStyle.BackColor = Color.FromArgb(248, 250, 252);
+            dgvProductBarcodes.CellClick += dgvProductBarcodes_CellClick;
+            dgvProductBarcodes.CellDoubleClick += dgvProductBarcodes_CellDoubleClick;
+
+            panelCatalogSection.Controls.Add(dgvProductBarcodes);
+            panelCatalogSection.Controls.Add(panelCatalogTop);
+
+            layoutLeftSplit.Controls.Add(panelCartSection, 0, 0);
+            layoutLeftSplit.Controls.Add(panelCatalogSection, 0, 1);
+            panelLeft.Controls.Add(layoutLeftSplit);
 
             // ==================== RIGHT PANEL (35%): Customer & Checkout ====================
             panelRight.Dock = DockStyle.Fill;
@@ -280,19 +416,28 @@ namespace MiniSupermarket.WinForms
             // ==================== FormPOS ====================
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = Color.FromArgb(244, 245, 247);
-            ClientSize = new Size(1050, 620);
+            ClientSize = new Size(1050, 640);
             Font = new Font("Segoe UI", 10F);
             KeyPreview = true;
             Name = "FormPOS";
-            Text = "Bán hàng Quầy POS";
+            Text = "Bán hàng Quầy POS - Tạp hóa Phố Thị";
             Controls.Add(layoutRoot);
+            Load += FormPOS_Load;
             KeyDown += FormPOS_KeyDown;
 
             ((System.ComponentModel.ISupportInitialize)dgvCart).EndInit();
+            ((System.ComponentModel.ISupportInitialize)dgvProductBarcodes).EndInit();
             layoutRoot.ResumeLayout(false);
             panelLeft.ResumeLayout(false);
+            layoutLeftSplit.ResumeLayout(false);
+            panelCartSection.ResumeLayout(false);
             panelBarcodeTop.ResumeLayout(false);
-            panelBarcodeTop.PerformLayout();
+            flowBarcodeBar.ResumeLayout(false);
+            flowBarcodeBar.PerformLayout();
+            panelCatalogSection.ResumeLayout(false);
+            panelCatalogTop.ResumeLayout(false);
+            flowCatalogBar.ResumeLayout(false);
+            flowCatalogBar.PerformLayout();
             panelRight.ResumeLayout(false);
             panelRight.PerformLayout();
             ResumeLayout(false);

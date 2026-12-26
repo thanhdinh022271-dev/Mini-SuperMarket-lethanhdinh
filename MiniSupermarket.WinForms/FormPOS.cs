@@ -1,3 +1,10 @@
+/*
+ * Họ tên sinh viên: Lê Thanh Dinh
+ * Mã sinh viên: 2124110222
+ * Đề tài: Thiết kế và Thi công Phần mềm Quản lý Cửa hàng Tiện lợi thông minh -- Tạp hóa Phố Thị
+ * Mô tả: Màn hình Bán hàng Quầy POS (Dành cho Cashier & Admin) tích hợp Bảng quét mã vạch sản phẩm
+ */
+
 using System;
 using System.Collections.Generic;
 using System.Drawing;
@@ -12,11 +19,19 @@ namespace MiniSupermarket.WinForms
     public partial class FormPOS : Form
     {
         private readonly List<CartItemDto> _cart = new();
+        private List<ProductDto> _allProducts = new();
 
         public FormPOS()
         {
             InitializeComponent();
             SetupCartGrid();
+            SetupBarcodeCatalogGrid();
+        }
+
+        private async void FormPOS_Load(object? sender, EventArgs e)
+        {
+            await LoadProductBarcodesAsync();
+            txtBarcode.Focus();
         }
 
         private void SetupCartGrid()
@@ -28,7 +43,7 @@ namespace MiniSupermarket.WinForms
             {
                 DataPropertyName = "ProductId",
                 HeaderText = "Mã SP",
-                Width = 75
+                Width = 70
             });
             dgvCart.Columns.Add(new DataGridViewTextBoxColumn
             {
@@ -40,23 +55,166 @@ namespace MiniSupermarket.WinForms
             {
                 DataPropertyName = "UnitPrice",
                 HeaderText = "Đơn Giá",
-                Width = 115,
+                Width = 105,
                 DefaultCellStyle = new DataGridViewCellStyle { Format = "N0", Alignment = DataGridViewContentAlignment.MiddleRight }
             });
             dgvCart.Columns.Add(new DataGridViewTextBoxColumn
             {
                 DataPropertyName = "Quantity",
                 HeaderText = "SL",
-                Width = 65,
+                Width = 55,
                 DefaultCellStyle = new DataGridViewCellStyle { Alignment = DataGridViewContentAlignment.MiddleCenter }
             });
             dgvCart.Columns.Add(new DataGridViewTextBoxColumn
             {
                 DataPropertyName = "TotalPrice",
                 HeaderText = "Thành Tiền",
-                Width = 125,
+                Width = 115,
                 DefaultCellStyle = new DataGridViewCellStyle { Format = "N0", Alignment = DataGridViewContentAlignment.MiddleRight }
             });
+        }
+
+        private void SetupBarcodeCatalogGrid()
+        {
+            dgvProductBarcodes.AutoGenerateColumns = false;
+            dgvProductBarcodes.Columns.Clear();
+
+            dgvProductBarcodes.Columns.Add(new DataGridViewTextBoxColumn
+            {
+                Name = "colBarcode",
+                DataPropertyName = "Barcode",
+                HeaderText = "Mã Vạch",
+                Width = 140,
+                DefaultCellStyle = new DataGridViewCellStyle
+                {
+                    Font = new Font("Segoe UI", 9.5F, FontStyle.Bold),
+                    ForeColor = Color.FromArgb(29, 78, 216)
+                }
+            });
+            dgvProductBarcodes.Columns.Add(new DataGridViewTextBoxColumn
+            {
+                Name = "colProductName",
+                DataPropertyName = "ProductName",
+                HeaderText = "Tên Sản Phẩm",
+                AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill
+            });
+            dgvProductBarcodes.Columns.Add(new DataGridViewTextBoxColumn
+            {
+                Name = "colPrice",
+                DataPropertyName = "Price",
+                HeaderText = "Đơn Giá",
+                Width = 105,
+                DefaultCellStyle = new DataGridViewCellStyle { Format = "N0", Alignment = DataGridViewContentAlignment.MiddleRight }
+            });
+            dgvProductBarcodes.Columns.Add(new DataGridViewTextBoxColumn
+            {
+                Name = "colStock",
+                DataPropertyName = "StockQuantity",
+                HeaderText = "Tồn Kho",
+                Width = 75,
+                DefaultCellStyle = new DataGridViewCellStyle { Alignment = DataGridViewContentAlignment.MiddleCenter }
+            });
+        }
+
+        private async Task LoadProductBarcodesAsync()
+        {
+            try
+            {
+                var products = await ApiClientService.Client.GetFromJsonAsync<List<ProductDto>>("products");
+                _allProducts = products ?? new List<ProductDto>();
+
+                foreach (var p in _allProducts)
+                {
+                    if (p.Price <= 0 && p.SellingPrice > 0)
+                    {
+                        p.Price = p.SellingPrice;
+                    }
+                }
+
+                ApplyCatalogFilter();
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Không thể tải bảng mã vạch sản phẩm: " + ex.Message, "Lỗi kết nối", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+            }
+        }
+
+        private void ApplyCatalogFilter()
+        {
+            string keyword = txtSearchCatalog.Text.Trim();
+            List<ProductDto> filtered;
+
+            if (string.IsNullOrWhiteSpace(keyword))
+            {
+                filtered = _allProducts.ToList();
+            }
+            else
+            {
+                filtered = _allProducts
+                    .Where(p =>
+                        p.Barcode.Contains(keyword, StringComparison.OrdinalIgnoreCase) ||
+                        p.ProductName.Contains(keyword, StringComparison.OrdinalIgnoreCase))
+                    .ToList();
+            }
+
+            dgvProductBarcodes.DataSource = null;
+            dgvProductBarcodes.DataSource = filtered;
+        }
+
+        private void txtSearchCatalog_TextChanged(object? sender, EventArgs e)
+        {
+            ApplyCatalogFilter();
+        }
+
+        private void dgvProductBarcodes_CellClick(object? sender, DataGridViewCellEventArgs e)
+        {
+            if (e.RowIndex < 0)
+            {
+                return;
+            }
+
+            string? barcode = dgvProductBarcodes.Rows[e.RowIndex].Cells["colBarcode"].Value?.ToString();
+            if (!string.IsNullOrWhiteSpace(barcode))
+            {
+                txtBarcode.Text = barcode;
+            }
+        }
+
+        private async void dgvProductBarcodes_CellDoubleClick(object? sender, DataGridViewCellEventArgs e)
+        {
+            if (e.RowIndex < 0)
+            {
+                return;
+            }
+
+            string? barcode = dgvProductBarcodes.Rows[e.RowIndex].Cells["colBarcode"].Value?.ToString();
+            if (!string.IsNullOrWhiteSpace(barcode))
+            {
+                txtBarcode.Clear();
+                await AddProductToCartByBarcodeAsync(barcode);
+            }
+        }
+
+        private async void btnQuickScan_Click(object? sender, EventArgs e)
+        {
+            if (dgvProductBarcodes.CurrentRow == null || dgvProductBarcodes.CurrentRow.Index < 0)
+            {
+                MessageBox.Show("Vui lòng chọn một sản phẩm trong bảng mã vạch!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                return;
+            }
+
+            string? barcode = dgvProductBarcodes.CurrentRow.Cells["colBarcode"].Value?.ToString();
+            if (!string.IsNullOrWhiteSpace(barcode))
+            {
+                txtBarcode.Clear();
+                await AddProductToCartByBarcodeAsync(barcode);
+            }
+        }
+
+        private async void btnReloadCatalog_Click(object? sender, EventArgs e)
+        {
+            txtSearchCatalog.Clear();
+            await LoadProductBarcodesAsync();
         }
 
         // Phím tắt F9 để thanh toán nhanh
@@ -85,7 +243,7 @@ namespace MiniSupermarket.WinForms
         {
             if (string.IsNullOrWhiteSpace(txtBarcode.Text))
             {
-                MessageBox.Show("Vui lòng nhập mã vạch sản phẩm!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                MessageBox.Show("Vui lòng nhập hoặc chọn mã vạch sản phẩm!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 txtBarcode.Focus();
                 return;
             }
@@ -301,6 +459,7 @@ namespace MiniSupermarket.WinForms
                         MessageBoxIcon.Information);
 
                     ResetPOS();
+                    await LoadProductBarcodesAsync();
                 }
                 else
                 {
